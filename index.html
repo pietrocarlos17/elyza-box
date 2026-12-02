@@ -1063,6 +1063,8 @@
   .cart-summary .total .v{font-size:28px;font-weight:300;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
   .cart-summary .total .v sup{font-size:13px;vertical-align:top;margin-right:2px;color:var(--accent);font-weight:400}
   .cart-foot{padding:0 28px 28px;display:flex;flex-direction:column;gap:14px}
+  .cart-cta{position:sticky;bottom:0;z-index:2;background:#fff;padding:12px 28px 14px}
+  .cart-cta.stuck{box-shadow:0 -10px 18px -12px rgba(0,0,0,.25)}
   .cbtn{display:inline-flex;align-items:center;gap:12px;padding:20px;width:100%;justify-content:center;background:var(--ink);color:#fff;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;position:relative;overflow:hidden;transition:all .45s cubic-bezier(.2,.8,.2,1)}
   .cbtn::after{content:"";position:absolute;inset:0;background:var(--accent);transform:translateY(101%);transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:0}
   .cbtn:hover::after{transform:translateY(0)}
@@ -1091,6 +1093,7 @@
     .cart-gift{padding:12px 20px;font-size:11px}
     .cart-urgency{padding:8px 20px}
     .cart-foot{padding:0 20px 22px}
+    .cart-cta{padding:10px 20px 12px}
   }
   body.cart-open{overflow:hidden}
   /* cart gift picker */
@@ -2018,12 +2021,15 @@
     </div>
   </div>
 
-  <div class="cart-foot">
+  <!-- sticky: the checkout button stays visible at the bottom of the bag on short screens -->
+  <div class="cart-cta">
     <a href="https://themonna.shop/cart/68380105507066:1" class="cbtn" id="checkoutBtn" rel="noreferrer">
       <span class="cbtn-label">Secure Checkout</span>
       <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 5h14M11 1l4 4-4 4"/></svg>
       <span class="spin" aria-hidden="true"></span>
     </a>
+  </div>
+  <div class="cart-foot">
     <p class="cart-note">You'll be taken to our secure checkout to complete payment. Your order is protected by SSL encryption.</p>
     <div class="paylogos small" aria-label="Accepted payment methods">
       <span class="pl visa">VISA</span>
@@ -2140,15 +2146,8 @@
     showCart();
   };
   const closeCart = () => { cart.classList.remove('open'); cartBack.classList.remove('open'); document.body.classList.remove('cart-open'); };
-  // only the offer card's button opens the cart; every other "Add to basket" takes the visitor to the card
-  const offerCard = document.querySelector('.offer');
-  const goToOffer = e => {
-    e.preventDefault();
-    const nav = document.querySelector('nav.top');
-    const navH = nav && getComputedStyle(nav).position !== 'static' ? nav.offsetHeight : 0;
-    window.scrollTo({ top: offerCard.getBoundingClientRect().top + window.scrollY - navH - 12, behavior: 'smooth' });
-  };
-  document.querySelectorAll('.js-add').forEach(b => b.addEventListener('click', offerCard.contains(b) ? openCart : goToOffer));
+  // every "Add to basket" (hero, offer card, mid-page, sticky bar) opens the bag straight away with the selected colour
+  document.querySelectorAll('.js-add').forEach(b => b.addEventListener('click', openCart));
   document.getElementById('bagBtn').addEventListener('click', showCart);
   cartBack.addEventListener('click', closeCart);
   document.getElementById('cartClose').addEventListener('click', closeCart);
@@ -2158,6 +2157,10 @@
   const syncGift = () => { giftLabel.classList.toggle('on', giftPick.checked); giftRow.classList.toggle('hidden', !giftPick.checked); giftLabel.querySelector('.tag').textContent = giftPick.checked ? 'Free gift · selected' : 'Free gift'; };
   giftPick.addEventListener('change', syncGift); syncGift();
   const checkoutLabel = checkoutBtn.querySelector('.cbtn-label');
+  const cartCta = checkoutBtn.closest('.cart-cta');
+  const syncCta = () => { cartCta.classList.toggle('stuck', cart.scrollHeight - cart.scrollTop - cart.clientHeight > cartCta.nextElementSibling.offsetHeight + 1); };
+  cart.addEventListener('scroll', syncCta, { passive: true }); window.addEventListener('resize', syncCta);
+  new MutationObserver(syncCta).observe(cart, { attributes: true, attributeFilter: ['class'] });
   const resetCheckoutBtn = () => { checkoutBtn.classList.remove('loading'); checkoutBtn.removeAttribute('aria-busy'); checkoutLabel.textContent = 'Secure Checkout'; };
   checkoutBtn.addEventListener('click', (e) => {
     if (checkoutBtn.classList.contains('loading')) { e.preventDefault(); return; }
