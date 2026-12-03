@@ -1528,6 +1528,86 @@
     .xm-band-in{grid-template-columns:1fr;gap:24px}
     .offer-banner .left{display:none}
   }
+
+  /* ---------- desire blocks: scene, gift guide, real size, value stack ---------- */
+  .xm-scene{display:grid;grid-template-columns:1fr 1fr;background:var(--pine-2);color:#fff}
+  .xm-scene img{display:block;width:100%;height:100%;min-height:520px;object-fit:cover;object-position:50% 55%}
+  .xm-scene-tx{display:flex;flex-direction:column;justify-content:center;padding:60px 64px;background:radial-gradient(ellipse at 100% 0%,rgba(233,185,73,.16),transparent 60%),var(--pine-2)}
+  .xm-scene-tx .eyebrow{color:var(--gold)}
+  .xm-scene-tx h2{color:#fff;margin:0 0 14px}
+  .xm-scene-tx h2 .ital{color:var(--gold)}
+  .xm-scene-tx p{color:rgba(255,255,255,.82);font-size:16px;margin:0 0 26px}
+  .xm-scene-cta{align-self:flex-start}
+  .xm-scene-cta,.xm-v-cta{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#fff;padding:16px 26px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+  .xm-for{background:var(--bg);padding:110px 0}
+  .xm-for .why-head{margin-bottom:48px}
+  .xm-for-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .xm-for-card{background:#fff;border:1px solid var(--line);padding:30px 26px;display:flex;flex-direction:column;gap:12px}
+  .xm-for-ic{width:48px;height:48px;border-radius:50%;background:var(--accent-3);color:var(--accent);display:flex;align-items:center;justify-content:center}
+  .xm-for-card h4{font-size:17px;font-weight:600;color:var(--ink);margin:4px 0 0;line-height:1.25}
+  .xm-for-card p{font-size:14px;line-height:1.55;color:var(--soft);margin:0}
+  .xm-scale{background:#fff;padding:110px 0;border-top:1px solid var(--line)}
+  .xm-scale-in{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .xm-scale-img{aspect-ratio:4/5;overflow:hidden;background:var(--bg)}
+  .xm-scale-img img{width:100%;height:100%;object-fit:cover}
+  .xm-scale-tx h2{margin:0 0 18px}
+  .xm-scale-tx p{font-size:16px;line-height:1.6;color:var(--soft);margin:0 0 30px}
+  .xm-scale-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+  .xm-scale-stats div{padding:20px 0 0;display:flex;flex-direction:column;gap:6px}
+  .xm-scale-stats b{font-size:38px;font-weight:200;letter-spacing:-.03em;color:var(--ink);line-height:1}
+  .xm-scale-stats small{font-size:14px;color:var(--accent);margin-left:2px;font-weight:500}
+  .xm-scale-stats span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .xm-value{max-width:640px;margin:26px 0 0;border:1px solid var(--line);background:var(--bg);padding:22px 22px 20px}
+  .xm-value-h{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
+  .xm-v-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14px;color:var(--ink)}
+  .xm-v-row em{display:block;font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-top:2px}
+  .xm-v-free{color:var(--pine);font-weight:600}
+  .xm-v-tot{color:var(--muted);border-bottom:none;padding-top:16px}
+  .xm-v-tot s{font-size:16px}
+  .xm-v-pay{border-bottom:none;padding-top:0;font-weight:600;font-size:15px}
+  .xm-v-pay b{font-size:40px;font-weight:300;color:var(--accent);letter-spacing:-.03em;line-height:1}
+  .xm-v-pay sup{font-size:16px;vertical-align:top;margin-right:2px}
+  .xm-v-cta{width:100%;justify-content:center;margin-top:14px;box-sizing:border-box}
+  @media(max-width:900px){
+    .xm-for-grid{grid-template-columns:1fr 1fr}
+    .xm-scale-in{grid-template-columns:1fr;gap:30px}
+  }
+  @media(max-width:640px){
+    .xm-scene{grid-template-columns:1fr}
+    .xm-scene img{min-height:0;height:auto;aspect-ratio:1/1}
+    .xm-scene-tx{padding:30px 22px 36px}
+    .xm-scene-tx p{font-size:14.5px}
+    .xm-scene-cta{align-self:stretch;justify-content:center}
+    .xm-for,.xm-scale{padding:64px 0}
+    .xm-for-grid{grid-template-columns:1fr;gap:10px}
+    .xm-for-card{padding:20px 18px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 14px}
+    .xm-for-card h4{flex:1;margin:0;font-size:16px}
+    .xm-for-card p{flex-basis:100%;font-size:13.5px}
+    .xm-scale-stats b{font-size:30px}
+    .xm-value{padding:18px 16px 16px}
+    .xm-v-row{font-size:13.5px}
+  }
+
+  /* ---------- see it in action video ---------- */
+  .xm-vid{background:var(--pine-2);color:#fff;padding:70px 0}
+  .xm-vid-in{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:64px;align-items:center;justify-content:center}
+  .xm-vid-frame{aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .xm-vid-frame video{width:100%;height:100%;object-fit:cover;display:block}
+  .xm-vid-tx .eyebrow{color:var(--gold)}
+  .xm-vid-tx h2{color:#fff;margin:0 0 14px}
+  .xm-vid-tx h2 .ital{color:var(--gold)}
+  .xm-vid-tx p{color:rgba(255,255,255,.82);font-size:16px;line-height:1.6;margin:0 0 22px;max-width:460px}
+  .xm-vid-pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .xm-vid-pills li{border:1px solid rgba(233,185,73,.45);color:var(--gold);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:8px 12px;font-weight:600}
+  @media(max-width:820px){
+    .xm-vid{padding:44px 0 48px}
+    .xm-vid-in{grid-template-columns:1fr;gap:26px}
+    .xm-vid-frame{width:min(78vw,320px);margin:0 auto;border-radius:16px}
+    .xm-vid-tx{text-align:center}
+    .xm-vid-tx .eyebrow{justify-content:center}
+    .xm-vid-tx p{margin-left:auto;margin-right:auto;font-size:14.5px}
+    .xm-vid-pills{justify-content:center}
+  }
 </style>
 </head>
 <body>
@@ -1605,6 +1685,23 @@
   </div>
 </header>
 
+<!-- SEE IT IN ACTION (silent loop) -->
+<section class="xm-vid" aria-label="See it in action">
+  <div class="wrap xm-vid-in">
+    <div class="xm-vid-frame">
+      <video id="xmVid" src="images/boombox-loop.mp4" poster="images/boombox-loop-poster.webp" muted autoplay loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-label="JBL Boombox 4 dunked in a pool, in the rain and at home"></video>
+    </div>
+    <div class="xm-vid-tx">
+      <div class="eyebrow">See it in action</div>
+      <h2>Pool. Rain. <span class="ital">Living room.</span></h2>
+      <p>Dunk it, soak it, crank it up. IP68 means water and dust are not a problem, and the sound fills any room or garden.</p>
+      <ul class="xm-vid-pills">
+        <li>IP68 waterproof</li><li>Up to 34h playtime</li><li>Free gift inside</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- QUICK REVIEWS -->
 <section class="qrv" aria-label="Customer reviews">
   <div class="wrap">
@@ -1662,6 +1759,17 @@
   </div>
 </section>
 
+<!-- CHRISTMAS SCENE -->
+<section class="xm-scene" aria-label="The gift of the year">
+  <img src="images/xmas-gift.webp" alt="JBL Boombox 4 under the Christmas tree on Christmas morning" loading="lazy" decoding="async">
+  <div class="xm-scene-tx">
+    <div class="eyebrow">The gift of the year</div>
+    <h2>The one they'll <span class="ital">unwrap first.</span></h2>
+    <p>Free JBL headphones in the box. Arrives before Christmas.</p>
+    <a href="#" class="xm-scene-cta js-add">Add to basket · £119 <svg width="14" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 5h14M11 1l4 4-4 4"/></svg></a>
+  </div>
+</section>
+
 <!-- WHY IT'S DIFFERENT -->
 <section class="why" id="why">
   <div class="wrap">
@@ -1695,6 +1803,22 @@
         <h4>Keeps your phone alive.</h4>
         <p>Charge your phone from the speaker while it plays. The battery is replaceable, so it lasts for years.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERFECT FOR -->
+<section class="xm-for" aria-label="Perfect for">
+  <div class="wrap">
+    <div class="why-head">
+      <div class="eyebrow">Christmas gift guide</div>
+      <h2>Perfect <span class="ital">for…</span></h2>
+    </div>
+    <div class="xm-for-grid">
+      <div class="xm-for-card"><span class="xm-for-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16M5 11l1.5 9h11L19 11M8 11V8a4 4 0 0 1 8 0v3"/><path d="M9 4c0-1 1-1 1-2M14 4c0-1 1-1 1-2"/></svg></span><h4>The garden BBQ host</h4><p>Room-shaking sound for the whole garden, and 34h of battery so the music outlasts the last guest.</p></div>
+      <div class="xm-for-card"><span class="xm-for-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="1.5"/><rect x="17" y="14" width="5" height="7" rx="1.5"/></svg></span><h4>The teen who lives in headphones</h4><p>A big speaker for their room, plus free JBL Tune 520BT headphones for the bus to school.</p></div>
+      <div class="xm-for-card"><span class="xm-for-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 5h-2l3 5h-2l3 5H7l3-5H8l3-5H9z"/><path d="M12 17v4"/></svg></span><h4>The family Christmas party</h4><p>One charge lasts from Christmas Eve to Boxing Day, and it is loud enough for every room.</p></div>
+      <div class="xm-for-card"><span class="xm-for-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 22c2 0 2-1.5 4-1.5S8 22 10 22s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="17" cy="7" r="3"/></svg></span><h4>The beach &amp; camping crowd</h4><p>IP68 waterproof and dustproof. Pool, beach, rain or a muddy festival field, no problem.</p></div>
     </div>
   </div>
 </section>
@@ -1746,6 +1870,23 @@
   </div>
 </section>
 
+<!-- REAL SIZE -->
+<section class="xm-scale" aria-label="Real size">
+  <div class="wrap xm-scale-in">
+    <div class="xm-scale-img"><img src="images/scale.webp" alt="Man carrying the JBL Boombox 4 by its handle" loading="lazy" decoding="async"></div>
+    <div class="xm-scale-tx">
+      <div class="eyebrow">Real size</div>
+      <h2>Big. <span class="ital">Properly big.</span></h2>
+      <p>This is not a pocket speaker. Over half a metre wide and almost 6 kg of pure sound, with a built-in handle to carry it from the living room to the garden.</p>
+      <div class="xm-scale-stats">
+        <div><b>51<small>cm</small></b><span>Wide</span></div>
+        <div><b>5.9<small>kg</small></b><span>Of speaker</span></div>
+        <div><b>34<small>h</small></b><span>Playtime</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- IN THE BOX -->
 <section class="inbox" id="box">
   <div class="wrap">
@@ -1757,6 +1898,16 @@
       <li><span class="ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h28l8 8v40H14z"/><path d="M42 8v8h8M22 28h20M22 36h20M22 44h12"/></svg></span><span>Quick start guide</span></li>
     </ul>
     <p class="inbox-note">Brand new and factory sealed · 2-year warranty</p>
+    <div class="xm-value">
+      <div class="xm-value-h">Everything you get</div>
+      <div class="xm-v-row"><span>JBL Boombox 4</span><span>£419</span></div>
+      <div class="xm-v-row xm-v-gift"><span>JBL Tune 520BT headphones <em>Free gift</em></span><span>£49.99</span></div>
+      <div class="xm-v-row"><span>Tracked UK delivery, before Christmas</span><span class="xm-v-free">Free</span></div>
+      <div class="xm-v-row"><span>2-year warranty</span><span class="xm-v-free">Included</span></div>
+      <div class="xm-v-row xm-v-tot"><span>Total value</span><s>£468.99</s></div>
+      <div class="xm-v-row xm-v-pay"><span>You pay today</span><b><sup>£</sup>119</b></div>
+      <a href="#" class="xm-v-cta js-add">Add to basket · £119 <svg width="14" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 5h14M11 1l4 4-4 4"/></svg></a>
+    </div>
   </div>
 </section>
 
@@ -2539,6 +2690,17 @@
     return false;
   };
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFooterModal(); });
+
+  // silent loop: only plays while on screen (saves battery/data), retries autoplay after first touch
+  (() => {
+    const v = document.getElementById('xmVid'); if (!v) return;
+    v.muted = true;
+    const tryPlay = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? tryPlay() : v.pause()), { threshold: .25 }).observe(v);
+    } else tryPlay();
+    document.addEventListener('touchstart', tryPlay, { once: true, passive: true });
+  })();
 </script>
 </body>
 </html>
