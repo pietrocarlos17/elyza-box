@@ -1608,6 +1608,20 @@
     .xm-vid-tx p{margin-left:auto;margin-right:auto;font-size:14.5px}
     .xm-vid-pills{justify-content:center}
   }
+
+  /* ---------- trust line + PayPal Pay in 3 ---------- */
+  .trust-line{display:flex;align-items:center;gap:7px;margin:12px 0 0;font-size:12px;color:var(--soft);line-height:1.35}
+  .trust-line svg{flex-shrink:0;color:var(--pine,#0f3a2b)}
+  .trust-line b{color:var(--ink);font-weight:600}
+  .offer .trust-line{justify-content:center;margin:0 0 10px}
+  .payin3{margin:-6px 0 16px;font-size:13px;color:var(--soft);line-height:1.4}
+  .payin3 b{color:var(--ink);font-weight:600}
+  .offer-hero-price .payin3{margin:8px 0 0}
+  .pp-mark{font-family:Verdana,Arial,sans-serif;font-weight:700;font-style:italic;color:#003087;letter-spacing:-.02em}
+  .pp-mark i{color:#009cde;font-style:italic}
+  .cart-note svg{vertical-align:-1px;margin-right:3px;color:var(--pine,#0f3a2b)}
+  .cart-note b{color:var(--ink);font-weight:600}
+  @media(max-width:520px){.payin3{font-size:12.5px}.trust-line{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -1658,13 +1672,14 @@
         <span class="was">RRP <s>£419</s></span>
         <span class="badge">−72%</span>
       </div>
+      <p class="payin3">or 3 interest-free payments of <b>£39.67</b> with <span class="pp-mark">Pay<i>Pal</i></span></p>
       <div class="hero-cta">
         <a href="#" class="btn js-add">
           <span>Add to basket · £119</span>
           <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 5h14M11 1l4 4-4 4"/></svg>
         </a>
-        <a href="#why" class="link-u">Why it's different</a>
       </div>
+      <p class="trust-line"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Secure checkout by <b>Shopify</b> · Shop Pay · PayPal</span></p>
       <div class="xm-deliv">
         <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8c-1.5-3-5.5-4-6-1.5S9 8 12 8zm0 0c1.5-3 5.5-4 6-1.5S15 8 12 8z"/></svg></div>
         <div class="tx"><b>Arrives before Christmas</b><span>Order by <u>19 December</u> · free tracked UK delivery</span></div>
@@ -1988,6 +2003,7 @@
               <span class="badge">−72%</span>
             </div>
             <div class="save">You save £300 on the RRP</div>
+            <p class="payin3">or 3 interest-free payments of <b>£39.67</b> with <span class="pp-mark">Pay<i>Pal</i></span></p>
           </div>
 
           <ul class="offer-incl">
@@ -2003,6 +2019,7 @@
             <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 5h14M11 1l4 4-4 4"/></svg>
           </a>
 
+          <p class="trust-line"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Secure checkout by <b>Shopify</b> · Shop Pay · PayPal</span></p>
           <div class="paylogos" aria-label="Accepted payment methods">
             <span class="pl visa">VISA</span>
             <span class="pl mc"><i></i><i></i></span>
@@ -2323,7 +2340,7 @@
     </a>
   </div>
   <div class="cart-foot">
-    <p class="cart-note">You'll be taken to our secure checkout to complete payment. Your order is protected by SSL encryption.</p>
+    <p class="cart-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Secure checkout powered by <b>Shopify</b>, protected by SSL encryption. Or pay in 3 interest-free payments of £39.67 with PayPal.</p>
     <div class="paylogos small" aria-label="Accepted payment methods">
       <span class="pl visa">VISA</span>
       <span class="pl mc"><i></i><i></i></span>
@@ -2478,7 +2495,10 @@
   const anchors = [document.querySelector('.hero-cta .btn'), document.querySelector('.offer')];
   const syncSticky = () => {
     const vh = window.innerHeight;
-    const anyVisible = anchors.some(a => { const r = a.getBoundingClientRect(); return r.bottom > 0 && r.top < vh; });
+    const [heroBtn, offer] = anchors;
+    const hr = heroBtn.getBoundingClientRect(), or = offer.getBoundingClientRect();
+    // hero button must be fully on screen (TikTok's in-app browser is short and cuts it off); the offer card counts when any of it shows
+    const anyVisible = (hr.top >= 0 && hr.bottom <= vh) || (or.bottom > 0 && or.top < vh);
     sb.classList.toggle('show', !anyVisible);
   };
   syncSticky();
