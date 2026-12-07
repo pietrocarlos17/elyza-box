@@ -1123,7 +1123,6 @@
   .paylogos .visa{color:#1a1f71;font-style:italic;font-weight:900;letter-spacing:.04em}
   .paylogos .mc i{width:14px;height:14px;border-radius:50%;background:#eb001b;display:inline-block}
   .paylogos .mc i+i{background:#f79e1b;margin-left:-6px;opacity:.9}
-  .paylogos .amex{color:#fff;background:#2e77bc;border-color:#2e77bc;font-weight:900;font-size:10px}
   .paylogos .apple{font-weight:600;font-size:12px}
   .paylogos .gpay b{color:#4285f4;font-weight:800;margin-right:2px}
   .paylogos .paypal{color:#003087;font-style:italic;font-weight:800}
@@ -1131,6 +1130,8 @@
   .paylogos.small{justify-content:center;margin-top:0}
   .paylogos.small .pl{height:22px;min-width:38px;font-size:10px;padding:0 6px}
   .cart-note{font-size:11px;color:var(--soft);text-align:center;line-height:1.5;margin-top:-4px}
+  .cart-tip{font-size:12px;color:#14532d;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:8px 10px;text-align:center;line-height:1.45;margin:8px 0 10px}
+  .cart-tip b{font-weight:700}
   /* ---------- footer modal (ported from ADDS/footer.js) ---------- */
   .fp-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:8000;align-items:center;justify-content:center;padding:16px}
   .fp-overlay.open{display:flex}
@@ -1717,7 +1718,6 @@
           <div class="paylogos" aria-label="Accepted payment methods">
             <span class="pl visa">VISA</span>
             <span class="pl mc"><i></i><i></i></span>
-            <span class="pl amex">AMEX</span>
             <span class="pl apple">&#63743; Pay</span>
             <span class="pl gpay"><b>G</b> Pay</span>
             <span class="pl paypal">Pay<em>Pal</em></span>
@@ -1923,7 +1923,6 @@
       <div class="f-pay-marks">
         <span class="f-pay-mark">Visa</span>
         <span class="f-pay-mark">Mastercard</span>
-        <span class="f-pay-mark">Amex</span>
         <span class="f-pay-mark">PayPal</span>
         <span class="f-pay-mark">Apple Pay</span>
       </div>
@@ -2031,13 +2030,13 @@
   </div>
   <div class="cart-foot">
     <p class="cart-note">You'll be taken to our secure checkout to complete payment. Your order is protected by SSL encryption.</p>
+    <p class="cart-tip"><b>Fastest way to pay:</b> Apple Pay, Google Pay or PayPal. One tap, no card details to type.</p>
     <div class="paylogos small" aria-label="Accepted payment methods">
-      <span class="pl visa">VISA</span>
-      <span class="pl mc"><i></i><i></i></span>
-      <span class="pl amex">AMEX</span>
       <span class="pl apple">&#63743; Pay</span>
       <span class="pl gpay"><b>G</b> Pay</span>
       <span class="pl paypal">Pay<em>Pal</em></span>
+      <span class="pl visa">VISA</span>
+      <span class="pl mc"><i></i><i></i></span>
     </div>
     <div class="trust">
       <span>Secure Payment</span>
