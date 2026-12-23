@@ -1124,7 +1124,12 @@
   .cart-summary .row.gift{color:var(--promo);font-weight:500}
   .cart-summary .row.gift .v{color:var(--promo)}
   .cart-summary .row.gift.hidden{display:none}
-  @media(max-width:520px){.cart .cart-pick{padding:14px 20px;gap:10px;grid-template-columns:20px 48px 1fr auto}.cart .cart-pick .thumb{width:48px;height:48px}}
+  @media(max-width:520px){.cart .cart-pick{padding:14px 20px;gap:10px;grid-template-columns:48px 1fr auto}.cart .cart-pick .thumb{width:48px;height:48px}}
+  .cart .cart-pick{grid-template-columns:56px 1fr auto;cursor:default}
+  .cart .cart-pick.on .info,.cart .cart-pick.on .thumb,.cart .cart-pick.on .price{opacity:1}
+  .cart-summary .save-line{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:10px;padding:10px 12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;color:#14532d;font-size:14px;text-align:center}
+  .cart-summary .save-line b{font-weight:700;color:#15803d}
+  .cart-summary .save-line small{font-size:11px;color:#166534;opacity:.85}
   .paylogos{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
   .paylogos .pl{height:26px;min-width:44px;padding:0 8px;border:1px solid #d8d8d8;border-radius:4px;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;letter-spacing:.02em;color:#111;font-family:Inter,system-ui,sans-serif}
   .paylogos .visa{color:#1a1f71;font-style:italic;font-weight:900;letter-spacing:.04em}
@@ -2009,11 +2014,10 @@
   </div>
 
   <label class="cart-pick" for="giftPick">
-    <input type="checkbox" id="giftPick" checked>
-    <span class="box" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
+    <input type="checkbox" id="giftPick" checked disabled>
     <span class="thumb"><img src="images/gift.webp" alt="JBL Tune 520BT" loading="lazy" decoding="async"></span>
     <span class="info">
-      <span class="tag">Free gift · selected</span>
+      <span class="tag">Free gift · included</span>
       <span class="nm">JBL Tune 520BT Wireless Headphones</span>
     </span>
     <span class="price"><span class="now">FREE</span><span class="was">£49.99</span></span>
@@ -2022,12 +2026,13 @@
   <div class="cart-summary">
     <div class="row"><span>Subtotal</span><span class="v">£<span id="sumSub">119</span></span></div>
     <div class="row disc"><span>Promotion applied (−73%)</span><span class="v">−£<span id="sumDisc">330.99</span></span></div>
-    <div class="row gift" id="sumGiftRow"><span>Free gift · JBL Tune 520BT</span><span class="v">£0</span></div>
+    <div class="row gift" id="sumGiftRow"><span>Free gift · JBL Tune 520BT</span><span class="v">FREE</span></div>
     <div class="row"><span>Shipping</span><span class="v">Free · 5–8 working days</span></div>
     <div class="total">
       <span class="lbl">Total</span>
       <span class="v"><sup>£</sup><span id="sumTotal">119</span></span>
     </div>
+    <div class="save-line"><span>You save <b>£<span id="sumSave">380.98</span></b> today</span><small>73% off + free headphones</small></div>
   </div>
 
   <!-- sticky: the checkout button stays visible at the bottom of the bag on short screens -->
@@ -2115,7 +2120,7 @@
 
   // ---------- Cart ----------
   const cart = document.getElementById('cart'), cartBack = document.getElementById('cartBack');
-  const unitPrice = 119, unitRetail = 449.99;
+  const unitPrice = 119, unitRetail = 449.99, giftValue = 49.99;
   const money = n => (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, '');
   // CHECKOUT ROTATION: currently ONLY Aisun (theaisun.shop, £119 since 2026-12-22; was £129 on 2026-12-21). Before: only Monna (£119).
   //   To alternate again every 2 hours (UTC clock, both GB markets £119), set ROTATION = ['monna', 'lumo']:
@@ -2143,7 +2148,7 @@
     checkoutBtn.href = checkoutHref();
     setText('cartCount', cartQty);
     setText('itemPrice', money(now)); setText('itemWas', money(was));
-    setText('sumSub', money(now)); setText('sumDisc', money(was - now)); setText('sumTotal', money(now));
+    setText('sumSub', money(now)); setText('sumDisc', money(was - now)); setText('sumTotal', money(now)); setText('sumSave', money(was - now + giftValue));
     setText('cartColor', document.getElementById('colorName').textContent);
   };
   const showCart = () => {
@@ -2164,7 +2169,7 @@
   document.getElementById('cartCont').addEventListener('click', closeCart);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
   const giftPick = document.getElementById('giftPick'), giftRow = document.getElementById('sumGiftRow'), giftLabel = giftPick.closest('.cart-pick');
-  const syncGift = () => { giftLabel.classList.toggle('on', giftPick.checked); giftRow.classList.toggle('hidden', !giftPick.checked); giftLabel.querySelector('.tag').textContent = giftPick.checked ? 'Free gift · selected' : 'Free gift'; };
+  const syncGift = () => { giftLabel.classList.toggle('on', giftPick.checked); giftRow.classList.toggle('hidden', !giftPick.checked); giftLabel.querySelector('.tag').textContent = 'Free gift · included'; };
   giftPick.addEventListener('change', syncGift); syncGift();
   const checkoutLabel = checkoutBtn.querySelector('.cbtn-label');
   const cartCta = checkoutBtn.closest('.cart-cta');
