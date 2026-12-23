@@ -1703,8 +1703,8 @@
 
           <div class="swatches">
             <span class="lbl">Colour: <b id="colorName">Black</b></span>
-            <span class="sw on" data-n="Black" data-v="52330837115105" data-set="a" role="button" style="background-image:url(images/p1.webp)" title="Black"></span>
-            <span class="sw" data-n="Camouflage" data-v="52330837082337" data-set="sq" role="button" style="background-image:url(images/p2.webp)" title="Camouflage"></span>
+            <span class="sw on" data-n="Black" data-v="68380105507066" data-set="a" role="button" style="background-image:url(images/p1.webp)" title="Black"></span>
+            <span class="sw" data-n="Camouflage" data-v="68380105539834" data-set="sq" role="button" style="background-image:url(images/p2.webp)" title="Camouflage"></span>
           </div>
 
           <div class="offer-hero-price">
@@ -2037,7 +2037,7 @@
 
   <!-- sticky: the checkout button stays visible at the bottom of the bag on short screens -->
   <div class="cart-cta">
-    <a href="https://theaisun.shop/cart/52330837115105:1" class="cbtn" id="checkoutBtn" rel="noreferrer">
+    <a href="https://themonna.shop/cart/68380105507066:1" class="cbtn" id="checkoutBtn" rel="noreferrer">
       <span class="cbtn-label">Secure Checkout</span>
       <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 5h14M11 1l4 4-4 4"/></svg>
       <span class="spin" aria-hidden="true"></span>
@@ -2122,7 +2122,7 @@
   const cart = document.getElementById('cart'), cartBack = document.getElementById('cartBack');
   const unitPrice = 119, unitRetail = 449.99, giftValue = 49.99;
   const money = n => (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, '');
-  // CHECKOUT ROTATION: currently ONLY Aisun (theaisun.shop, £119 since 2026-12-22; was £129 on 2026-12-21). Before: only Monna (£119).
+  // CHECKOUT ROTATION: currently ONLY Monna (themonna.shop, £119, user request 2026-12-23). Aisun (theaisun.shop, £119) was used 2026-12-21 to 2026-12-23.
   //   To alternate again every 2 hours (UTC clock, both GB markets £119), set ROTATION = ['monna', 'lumo']:
   //   slots start at even UTC hours: 00-02 Monna, 02-04 Lumo, 04-06 Monna ... 22-24 Lumo.
   //   The variant follows the colour swatch name (data-n on .sw); the store is picked again on every checkout click.
@@ -2133,7 +2133,7 @@
     monna: { cart: 'https://themonna.shop/cart/',     Black: '68380105507066', Camouflage: '68380105539834' },
     lumo:  { cart: 'https://thestorelumo.com/cart/',  Black: '45290824728627', Camouflage: '45290824761395' }
   };
-  const ROTATION = ['aisun'], SLOT_MS = 2 * 60 * 60 * 1000;
+  const ROTATION = ['monna'], SLOT_MS = 2 * 60 * 60 * 1000;
   const storeAt = t => ROTATION[Math.floor(t / SLOT_MS) % ROTATION.length];
   let colour = 'Black';
   const checkoutBtn = document.getElementById('checkoutBtn');
